@@ -23,7 +23,7 @@ import static org.junit.jupiter.api.Assertions.*;
 
 /**
  * Test cases to assert correct processing of NotesMetadataMessages.
- * @author Sarah Keating
+ * @author Anika Cawthorn
  */
 public class TestNotesMetadataProcessing extends MessageProcessingBase {
     @Autowired
@@ -44,7 +44,7 @@ public class TestNotesMetadataProcessing extends MessageProcessingBase {
     private static String NOTES_METADATA_MRN = "40800000";
 
     @BeforeEach
-    private void setUp() throws IOException {
+    public void setUp() throws IOException {
         minimal = messageFactory.getNotesMetadataMessage("minimal.yaml");
     }
 
