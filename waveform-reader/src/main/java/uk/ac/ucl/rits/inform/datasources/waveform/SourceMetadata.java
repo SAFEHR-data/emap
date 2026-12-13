@@ -25,7 +25,7 @@ import java.util.Optional;
  */
 @Component
 public class SourceMetadata {
-    private final Logger logger = LoggerFactory.getLogger(Hl7ParseAndQueue.class);
+    private final Logger logger = LoggerFactory.getLogger(SourceMetadata.class);
     private static final Resource VARIABLE_CSV = new ClassPathResource("source-metadata/Device_Values_formatted.csv");
     private static final Resource CHANNELS_CSV = new ClassPathResource("source-metadata/Carescape parameters.csv");
     private static final Resource UNITS_CSV = new ClassPathResource("source-metadata/unit_codes.csv");
@@ -46,7 +46,7 @@ public class SourceMetadata {
             Map<String, String> row = channelsMappingIterator.next();
             String variable = row.get("Variable");
             String channels = row.get("Channel");
-            List<String> channelsList = Arrays.stream(channels.strip().split("\\s*,\\s*")).toList();
+            List<String> channelsList = Arrays.stream(channels.strip().split("\\s*,\\s*")).filter(c -> !c.isBlank()).toList();
             variablesToChannels.put(variable, channelsList);
         }
         channelsMappingIterator.close();
@@ -70,9 +70,10 @@ public class SourceMetadata {
             // ie. treated same as if the row didn't exist in CHANNELS_CSV
             List<String> channels = variablesToChannels.getOrDefault(key, Collections.emptyList());
             SourceMetadataItem metadataItem = new SourceMetadataItem(key, description, unit, valueType, samplingRate, channels);
-            logger.debug("Metadata item: {}", metadataItem);
+            logger.debug("Metadata item: {}, channel count = {}",
+                    metadataItem, metadataItem.channelIds().size());
             if (!metadataItem.isUsable()) {
-                logger.warn("Metadata item cannot be used for mapping: {}", VARIABLE_CSV);
+                logger.warn("Metadata item cannot be used for mapping: {}", metadataItem);
             }
             metadataByVariableId.put(key, metadataItem);
         }
