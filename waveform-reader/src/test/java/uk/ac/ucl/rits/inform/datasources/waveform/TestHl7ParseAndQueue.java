@@ -15,6 +15,7 @@ import uk.ac.ucl.rits.inform.interchange.visit_observations.WaveformLowFreqMessa
 
 import java.io.IOException;
 import java.net.URISyntaxException;
+import java.util.Arrays;
 import java.util.List;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
@@ -67,6 +68,10 @@ class TestHl7ParseAndQueue {
         assertEquals(msgs.size(), distinctMessageIds.size());
         List<String> actualUnits = msgs.stream().map(WaveformHighFreqMessage::getUnit).toList();
         assertEquals(List.of("mL", "cmH2O", "uV", "%", "%"), actualUnits);
+
+        List<String> actualChannels = msgs.stream().map(WaveformHighFreqMessage::getSourceChannelId).toList();
+        assertEquals(Arrays.asList(null, null, "2", "1", null), actualChannels);
+
         var expectedValues = List.of(
                 List.of(42.10),
                 List.of(42.20),
