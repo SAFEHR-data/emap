@@ -42,4 +42,12 @@ interface TXAWrap {
         return HL7Utils.interpretLocalTime(getTXA().getActivityDateTime());
     }
 
- }
+    /**
+     * @return TXA-12 unique document number
+     * @throws HL7Exception if HAPI does
+     */
+    default Long getNotesMetadataId() throws HL7Exception {
+        String id = getTXA().getUniqueDocumentNumber().getEntityIdentifier().getValue();
+        return id == null || id.isEmpty() ? null : Long.valueOf(id);
+    }
+}

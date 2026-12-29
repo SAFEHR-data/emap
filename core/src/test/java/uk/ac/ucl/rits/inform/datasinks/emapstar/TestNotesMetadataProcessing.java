@@ -40,7 +40,7 @@ public class TestNotesMetadataProcessing extends MessageProcessingBase {
 
     private static Instant NOTES_METADATA_START_TIME =  Instant.parse("2013-02-14T09:00:00Z");
     private static Instant NOTES_METADATA_EDIT_TIME =  Instant.parse("2013-02-14T09:00:00Z");
-    private static Long NOTES_METADATA_INTERNAL_ID = 1234521112L;
+    private static Long NOTES_METADATA_INTERNAL_ID = 719248995L;
     private static String NOTES_METADATA_MRN = "40800000";
 
     @BeforeEach

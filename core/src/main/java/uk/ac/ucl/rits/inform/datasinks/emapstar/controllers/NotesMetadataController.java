@@ -110,6 +110,10 @@ public class NotesMetadataController {
             NotesMetadataAudit> notesMetadataState) {
         NotesMetadata notesMetadata = notesMetadataState.getEntity();
 
+        notesMetadataState.assignIfDifferent(msg.getNoteType(), notesMetadata.getNoteType(), notesMetadata::setNoteType);
+        notesMetadataState.assignIfDifferent(msg.getEditorRole(), notesMetadata.getEditorRole(), notesMetadata::setEditorRole);
+        notesMetadataState.assignIfDifferent(msg.getStartedDatetime(), notesMetadata.getStartedDatetime(),
+                notesMetadata::setStartedDatetime);
         notesMetadataState.assignIfDifferent(msg.getLastEditDatetime(), notesMetadata.getLastEditDatetime(),
                 notesMetadata::setLastEditDatetime);
     }

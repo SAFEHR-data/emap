@@ -42,6 +42,7 @@ public class NotesMetadataFactory {
         // generic information
         notesMetadataMessage.setSourceMessageId(sourceId);
         notesMetadataMessage.setSourceSystem(notesInfo.getSendingApplication());
+        notesMetadataMessage.setNotesMetadataId(notesInfo.getNotesMetadataId());
         notesMetadataMessage.setMrn(notesInfo.getMrn());
         notesMetadataMessage.setVisitNumber(notesInfo.getVisitNumberFromPv1orPID());
         notesMetadataMessage.setNoteType(notesInfo.getNotesMetadataTypeString());
