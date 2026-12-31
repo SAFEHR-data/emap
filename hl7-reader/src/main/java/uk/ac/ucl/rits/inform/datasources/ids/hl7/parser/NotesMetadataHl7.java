@@ -81,12 +81,17 @@ public class NotesMetadataHl7 implements PV1Wrap, PIDWrap, MSHWrap, TXAWrap {
     }
 
     /**
-     * Get the notes metadata editing instant from the TXA segment, falling back to the message timestamp if that is empty.
+     * Get the notes metadata editing instant from the TXA segment.
+     * Uses the edit date time (TXA-8), falling back to the activity date time (TXA-4) and then the message timestamp.
+     * TXA-4 is not the first choice because in real messages it is the same as the origination date time (TXA-6).
      * @return the notes metadata editing instant
      * @throws HL7Exception
      */
     public Instant getNotesMetadataEditingInstantFromTXAIfEmpty() throws HL7Exception {
-        Instant editingInstant = getNotesMetadataActivityInstant();
+        Instant editingInstant = getNotesMetadataLatestEditInstant();
+        if (editingInstant == null) {
+            editingInstant = getNotesMetadataActivityInstant();
+        }
         if (editingInstant == null) {
             editingInstant = getMessageTimestamp();
         }

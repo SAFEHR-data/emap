@@ -1,5 +1,6 @@
 package uk.ac.ucl.rits.inform.datasources.ids;
 
+import ca.uhn.hl7v2.model.v26.message.MDM_T02;
 import org.junit.jupiter.api.Test;
 import org.springframework.boot.test.context.SpringBootTest;
 import org.springframework.test.context.ActiveProfiles;
@@ -101,5 +102,41 @@ public class TestNotesMetadata extends TestHl7MessageStream {
         assertEquals(T08_EDIT_TIME, notesMetadataMessage.getLastEditDatetime());
         assertEquals(VISIT_NUMBER, notesMetadataMessage.getVisitNumber());
         assertEquals(T08_DOCUMENT_TYPE, notesMetadataMessage.getNoteType());
+    }
+
+    /**
+     * Build notes metadata from the T08 message, with its edit date time (TXA-8) replaced.
+     * @param editDateTime new content of TXA-8
+     * @return the notes metadata message
+     * @throws Exception shouldn't happen
+     */
+    private NotesMetadataMessage getT08WithEditDateTime(String editDateTime) throws Exception {
+        String original = HL7Utils.readHl7FromResource(String.format(FILE_TEMPLATE, "minimal_T08"));
+        String hl7 = original.replace("||20210901230000|", "||" + editDateTime + "|");
+        assertNotEquals(original, hl7);
+        return new NotesMetadataFactory().buildNotesMetadata("42", (MDM_T02) HL7Utils.parseHl7String(hl7));
+    }
+
+    /**
+     * Given that the edit date time (TXA-8) is empty but the activity date time (TXA-4) is not
+     * When the message is parsed
+     * Then the last edit time should be the activity date time, not the message time
+     * @throws Exception shouldn't happen
+     */
+    @Test
+    void testMissingEditDateFallsBackToActivityDate() throws Exception {
+        assertEquals(T08_START_TIME, getT08WithEditDateTime("").getLastEditDatetime());
+    }
+
+    /**
+     * Given that the edit date time (TXA-8) repeats
+     * When the message is parsed
+     * Then the last edit time should be the latest repetition, whatever order they are in
+     * @throws Exception shouldn't happen
+     */
+    @Test
+    void testLatestRepeatedEditDateUsed() throws Exception {
+        assertEquals(T08_EDIT_TIME, getT08WithEditDateTime("20210901120000~20210901230000").getLastEditDatetime());
+        assertEquals(T08_EDIT_TIME, getT08WithEditDateTime("20210901230000~20210901120000").getLastEditDatetime());
     }
 }

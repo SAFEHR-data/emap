@@ -3,6 +3,7 @@ package uk.ac.ucl.rits.inform.datasources.ids.hl7.parser;
 import java.time.Instant;
 
 import ca.uhn.hl7v2.HL7Exception;
+import ca.uhn.hl7v2.model.v26.datatype.DTM;
 import ca.uhn.hl7v2.model.v26.segment.TXA;
 import uk.ac.ucl.rits.inform.datasources.ids.HL7Utils;
 
@@ -40,6 +41,22 @@ interface TXAWrap {
      */
     default Instant getNotesMetadataActivityInstant() throws HL7Exception {
         return HL7Utils.interpretLocalTime(getTXA().getActivityDateTime());
+    }
+
+    /**
+     * TXA-8 can repeat, and the order of the repetitions isn't guaranteed, so use the latest one.
+     * @return latest TXA-8 edit date time, or null if there isn't one
+     * @throws HL7Exception if HAPI does
+     */
+    default Instant getNotesMetadataLatestEditInstant() throws HL7Exception {
+        Instant latest = null;
+        for (DTM editDateTime : getTXA().getEditDateTime()) {
+            Instant edited = HL7Utils.interpretLocalTime(editDateTime);
+            if (edited != null && (latest == null || edited.isAfter(latest))) {
+                latest = edited;
+            }
+        }
+        return latest;
     }
 
     /**
