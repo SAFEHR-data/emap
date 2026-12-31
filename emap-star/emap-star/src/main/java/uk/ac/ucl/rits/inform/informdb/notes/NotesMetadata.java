@@ -59,7 +59,11 @@ public class NotesMetadata extends TemporalCore<NotesMetadata, NotesMetadataAudi
     private HospitalVisit hospitalVisitId;
 
     /**
-     * \brief The type of note (ADMIT, TRANSFER, DISCHARGE). to be decided
+     * \brief The type of note, exactly as sent by the source system.
+     * <p>
+     * Valid types: AN Preproc, CONSULT, Disch Summ, ED Clin Note, ICU WR, Nursing, Plan of care, PRE-PROCEDU, Pre-Proc,
+     * PROGRESS, Research Not, SACT Note, wr.
+     * These are explained in docs/data_dictionary/notes/note_types.md. Other types are not rejected.
      */
     private String noteType;
 

@@ -48,6 +48,8 @@
 
 [MrnToLive](./tables.md#mrntolive)
 
+[NotesMetadata](./tables.md#notesmetadata)
+
 [PatientCondition](./tables.md#patientcondition)
 
 [Question](./tables.md#question)

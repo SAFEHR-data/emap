@@ -35,7 +35,7 @@ public class NotesMetadataMessage extends EmapOperationMessage implements Serial
 
     /**
      * Notes metadata type name used by EPIC.
-     * e.g. ICU
+     * e.g. ICU WR
      */
      private String noteType;
 
