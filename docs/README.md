@@ -24,6 +24,7 @@ This is a work in progress.
 ### Data Dictionary
 
 * [Star data](data_dictionary/star_data.md)
+* [Note types](data_dictionary/notes/note_types.md)
 
 ### Standards of Practice
 

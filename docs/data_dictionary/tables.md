@@ -89,6 +89,26 @@ Type of a ConsultationRequest made for a patient.
 
 
 
+## NotesMetadata
+
+Holds information about notes recorded for a patient, but not the text of the notes.
+
+### **Attributes/Column Headers**
+
+| Name | Type | Description |
+|---| --- |---|
+| notesMetadataId | bigint | Unique identifier in EMAP for this **NotesMetadata** record. |
+| internalId | bigint | Identifier used in source system for this **NotesMetadata**. |
+| hospitalVisitId | [HospitalVisit](#HospitalVisit) | Identifier for the [HospitalVisit](#HospitalVisit) associated with this record. |
+| noteType | varchar(255) | Type of note, exactly as sent by the source system, e.g. ICU WR. See the [list of note types](./notes/note_types.md). |
+| startedDatetime | timestamp with timezone | Date and time at which the note was created. |
+| lastEditDatetime | timestamp with timezone | Date and time at which the note was last edited. |
+| editorRole | varchar(255) | Role of the person creating or editing the note. Not yet filled in. |
+
+---
+
+
+
 ## AdvanceDecision
 
 Holds information relevant to advance decisions taken by patients.
